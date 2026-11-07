@@ -90,6 +90,16 @@
           };
         };
       };
+
+      # non-standard browsers are not allowed by 1password
+      environment.etc."1password/custom_allowed_browsers" = {
+        text = ''
+          .helium-wrapped
+          helium
+          helium-browser
+        '';
+        mode = "0755";
+      };
     };
 
   flake.modules.nixos.brave = { ... }: {

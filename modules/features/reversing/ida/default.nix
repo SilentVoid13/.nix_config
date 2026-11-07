@@ -33,6 +33,8 @@
         libxcb-keysyms
         libxcb-errors
         libxcb-util
+        libxext
+        libxtst
         xcb-proto
         libsm
         libice

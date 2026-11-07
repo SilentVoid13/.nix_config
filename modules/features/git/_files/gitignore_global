@@ -2,6 +2,11 @@
 .direnv
 .envrc
 
+## AGENTS
+.claude/
+.opencode/
+.codex/
+
 ## VIM
 [._]*.s[a-v][a-z]
 [._]*.sw[a-p]

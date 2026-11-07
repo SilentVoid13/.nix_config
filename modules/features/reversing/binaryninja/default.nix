@@ -3,13 +3,14 @@
   perSystem =
     { pkgs, ... }:
     let
-      python = pkgs.python3.withPackages (
+      python = pkgs.python313.withPackages (
         p: with p; [
           pip
           torch
           pyperclip
           flatbuffers
           lief
+          python-magic
         ]
       );
     in
@@ -47,6 +48,10 @@
             #linux_5_15.dev
             stdenv
             glibc.dev
+
+            ## misc plugins deps
+            gcc
+            clang
           ];
 
         # NOTE: we enter a dedicated venv to pip install for plugins
@@ -58,6 +63,9 @@
           export LD_LIBRARY_PATH="$LD_LIBRARY_PATH:${
             pkgs.lib.makeLibraryPath [
               pkgs.openssl
+              pkgs.bzip2
+              pkgs.sqlite
+              pkgs.file
             ]
           }"
           "$HOME/binaryninja/binaryninja" "$@"

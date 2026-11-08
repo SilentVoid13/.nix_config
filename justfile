@@ -17,6 +17,9 @@ update:
     flatpak update -y
     nix flake update
     ./scripts/update_nix_hash.sh
+    ./scripts/update_vps.sh
+update_vps *args:
+    ./scripts/update_vps.sh {{args}}
 home_depends target pkg:
     nix why-depends --derivation .#homeConfigurations.{{target}}.activationPackage .\#homeConfigurations.{{target}}.pkgs.{{pkg}} --impure
 nixos_depends target pkg:

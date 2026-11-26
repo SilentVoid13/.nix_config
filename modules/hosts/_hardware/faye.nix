@@ -44,6 +44,7 @@
     "usb_storage"
     "sd_mod"
     "rtsx_pci_sdmmc"
+    "uas"
   ];
   boot.initrd.kernelModules = [ "dm-snapshot" ];
   boot.kernelModules = [ "kvm-intel" ];

@@ -12,14 +12,14 @@
         enable = true;
         enableDefaultConfig = false;
         includes = [ "${home}/.ssh/1Password/config" ];
-        matchBlocks = {
+        settings = {
           "homelab" = {
-            forwardAgent = true;
+            ForwardAgent = true;
           };
           "*" = {
-            forwardAgent = false;
-            addKeysToAgent = "no";
-            identityAgent = "${sockPath}";
+            ForwardAgent = false;
+            AddKeysToAgent = "no";
+            IdentityAgent = "${sockPath}";
           };
         };
       };

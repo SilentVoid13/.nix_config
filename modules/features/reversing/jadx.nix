@@ -5,11 +5,11 @@
     {
       packages.custom_jadx = pkgs.stdenv.mkDerivation rec {
         pname = "jadx";
-        version = "r2751.55982e0.zip";
+        version = "r2763.469ac58.zip";
 
         src = pkgs.fetchzip {
           url = "https://nightly.link/skylot/jadx/workflows/build-artifacts/master/jadx-${version}.zip";
-          sha256 = "sha256-0yKCqYoNEejo5RhjXpArLqdjHK6WpyBjsrqeq3AwmCA=";
+          sha256 = "sha256-IElwMcdJ7J6/EX536LJLkTCEFw3HKL0WKZlK2tQh4yA=";
           stripRoot = false;
         };
 

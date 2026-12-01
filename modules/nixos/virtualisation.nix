@@ -8,6 +8,7 @@
         enable = true;
         liveRestore = false;
       };
+      virtualisation.spiceUSBRedirection.enable = true;
       programs.firejail.enable = true;
 
       # make non-nixos things slightly less painful

@@ -63,7 +63,7 @@
       ];
     };
 
-  flake.homeConfigurations.full = inputs.home-manager.lib.homeManagerConfiguration {
+  flake.homeConfigurations.jet = inputs.home-manager.lib.homeManagerConfiguration {
     pkgs = withSystem "x86_64-linux" ({ pkgs, ... }: pkgs);
     modules = [
       self.modules.homeManager.jet

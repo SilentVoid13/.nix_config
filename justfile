@@ -1,6 +1,7 @@
 build_all:
     nix build .#homeConfigurations.work.activationPackage
     nix build .#homeConfigurations.full.activationPackage
+    nix build .#nixosConfigurations.ein.config.system.build.toplevel --show-trace 
     nix build .#nixosConfigurations.faye.config.system.build.toplevel --show-trace 
     nix build .#nixosConfigurations.jet.config.system.build.toplevel
     nix build .#nixosConfigurations.vm.config.system.build.toplevel

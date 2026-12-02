@@ -12,7 +12,7 @@
         self.modules.homeManager.base
 
         ## GUI
-        self.modules.homeManager.brave
+        # self.modules.homeManager.brave
         self.modules.homeManager.helium
         self.modules.homeManager.firefox
 
@@ -56,8 +56,8 @@
         self.modules.homeManager.binaryninja
         self.modules.homeManager.ghidra
         self.modules.homeManager.caido
-        self.modules.homeManager.jeb
-        self.modules.homeManager.jadx
+        #self.modules.homeManager.jeb
+        #self.modules.homeManager.jadx
         self.modules.homeManager.gdb
         self.modules.homeManager.lldb
       ];
@@ -86,7 +86,7 @@
       self.modules.nixos.fonts
       self.modules.nixos.wayland
       self.modules.nixos.chromium
-      self.modules.nixos.brave
+      # self.modules.nixos.brave
       self.modules.nixos.niri
       self.modules.nixos.stylix
 

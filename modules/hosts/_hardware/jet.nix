@@ -35,6 +35,24 @@
 
   # services.thermald.enable = true;
   services.throttled.enable = true;
+  services.upower.enable = true;
+
+  # Register Intel DTT "passive policy 1" with the firmware (ACPI _OSC on IETM).
+  # Without a registered policy the Dell EC falls back to a 20 W package clamp
+  # once the NGFF sensor reaches ~67 °C, whatever the RAPL limits say.
+  # Re-run after resume in case firmware resets it.
+  systemd.services.dtt-passive-uuid = {
+    description = "Register DTT passive policy UUID with firmware";
+    wantedBy = [
+      "multi-user.target"
+      "post-resume.target"
+    ];
+    after = [ "post-resume.target" ];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      echo 42A441D6-AE6A-462b-A84B-4A8CE79027D3 > /sys/devices/platform/INTC1041:00/uuids/current_uuid
+    '';
+  };
 
   hardware.nvidia = {
     # Modesetting is required.
@@ -48,14 +66,20 @@
 
     # Use the NVidia open source kernel module (not to be confused with the
     # independent third-party "nouveau" open source driver).
-    open = false;
+    open = true;
+
+    dynamicBoost.enable = true;
 
     # Enable the Nvidia settings menu,
     # accessible via `nvidia-settings`.
     nvidiaSettings = true;
 
     # Optionally, you may need to select the appropriate driver version for your specific GPU.
-    package = config.boot.kernelPackages.nvidiaPackages.beta;
+    # https://www.nvidia.com/en-us/drivers/unix/
+    # https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/nvidia-x11/default.nix
+    # package = config.boot.kernelPackages.nvidiaPackages.production;
+    package = config.boot.kernelPackages.nvidiaPackages.latest;
+    # package = config.boot.kernelPackages.nvidiaPackages.beta;
 
     # Nvidia PRIME
     prime = {

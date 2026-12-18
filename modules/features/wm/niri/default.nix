@@ -1,5 +1,7 @@
 { inputs, self, ... }:
 {
+  nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+
   flake.modules.homeManager.niri =
     {
       pkgs,

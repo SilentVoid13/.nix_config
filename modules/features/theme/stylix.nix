@@ -91,6 +91,7 @@
           waybar.enable = true;
           nixvim.enable = false;
           foot.enable = false;
+          obsidian.enable = false;
         };
       };
     };

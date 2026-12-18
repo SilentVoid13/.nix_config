@@ -67,6 +67,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    obsidian-extensions = {
+      url = "github:karaolidis/nix-obsidian-extensions";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # nurpkgs = {
     #   url = "github:nix-community/NUR";
     #   inputs.nixpkgs.follows = "nixpkgs";
@@ -82,35 +87,49 @@
         else
           (import ./extra/conf.example.nix { });
     in
-    inputs.flake-parts.lib.mkFlake { inherit inputs; } {
-      flake.myconf = myconf;
-      systems = [
-        "x86_64-linux"
-        # "aarch64-linux"
-        # "x86_64-darwin"
-        # "aarch64-darwin"
-      ];
+    inputs.flake-parts.lib.mkFlake { inherit inputs; } (
+      { config, lib, ... }:
+      {
+        imports = [
+          (inputs.import-tree ./modules)
+        ];
 
-      imports = [
-        (inputs.import-tree ./modules)
-      ];
-      perSystem =
-        { system, ... }:
-        {
-          _module.args.myconf = myconf;
-          _module.args.pkgs = import inputs.nixpkgs {
-            inherit system;
-            config.allowUnfree = true;
-            overlays = [
-              inputs.niri.overlays.niri
-              (final: prev: {
-                stable = import inputs.nixpkgs-stable {
-                  system = prev.system;
-                  config.allowUnfree = true;
-                };
-              })
-            ];
-          };
+        # Feature modules can contribute overlays to the shared `pkgs` by setting
+        # `nixpkgs.overlays = [ ... ];` at the flake-parts level.
+        options.nixpkgs.overlays = lib.mkOption {
+          type = lib.types.listOf lib.types.unspecified;
+          default = [ ];
+          description = "Overlays applied to the perSystem `pkgs` used by all hosts.";
         };
-    };
+
+        config = {
+          flake.myconf = myconf;
+          systems = [
+            "x86_64-linux"
+            # "aarch64-linux"
+            # "x86_64-darwin"
+            # "aarch64-darwin"
+          ];
+
+          perSystem =
+            { system, ... }:
+            {
+              _module.args.myconf = myconf;
+              _module.args.pkgs = import inputs.nixpkgs {
+                inherit system;
+                config.allowUnfree = true;
+                overlays = [
+                  (final: prev: {
+                    stable = import inputs.nixpkgs-stable {
+                      system = prev.system;
+                      config.allowUnfree = true;
+                    };
+                  })
+                ]
+                ++ config.nixpkgs.overlays;
+              };
+            };
+        };
+      }
+    );
 }

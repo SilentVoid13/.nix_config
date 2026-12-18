@@ -15,6 +15,7 @@
         # self.modules.homeManager.brave
         self.modules.homeManager.helium
         self.modules.homeManager.firefox
+        self.modules.homeManager.obsidian
 
         ## media
         self.modules.homeManager.mpv

@@ -24,6 +24,7 @@
 
         ## terminal
         self.modules.homeManager.git
+        self.modules.homeManager.jj
         self.modules.homeManager.ssh
         self.modules.homeManager.foot
         # self.modules.homeManager.alacritty

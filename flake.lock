@@ -406,6 +406,22 @@
         "type": "github"
       }
     },
+    "jiejie-nvim": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796375557,
+        "narHash": "sha256-Kkl8kj5FR+igZh88K8BN1Fw+OtXYuTKL+7nbRfe+vjU=",
+        "owner": "jceb",
+        "repo": "jiejie.nvim",
+        "rev": "ab1ddd544258930d6cc3667b2c508e939d0e9f45",
+        "type": "github"
+      },
+      "original": {
+        "owner": "jceb",
+        "repo": "jiejie.nvim",
+        "type": "github"
+      }
+    },
     "lanzaboote": {
       "inputs": {
         "crane": "crane",
@@ -725,6 +741,7 @@
         "helium": "helium",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "jiejie-nvim": "jiejie-nvim",
         "lanzaboote": "lanzaboote",
         "niri": "niri",
         "nixpkgs": "nixpkgs",

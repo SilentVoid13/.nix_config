@@ -72,6 +72,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    jiejie-nvim = {
+      url = "github:jceb/jiejie.nvim";
+      flake = false;
+    };
+
     # nurpkgs = {
     #   url = "github:nix-community/NUR";
     #   inputs.nixpkgs.follows = "nixpkgs";

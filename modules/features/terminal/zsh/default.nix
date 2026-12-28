@@ -44,6 +44,7 @@
             "z"
             "tmux"
             "git"
+            "jj"
           ];
           custom = "${config.xdg.configHome}/${omz_dir}";
           theme = "mytheme";

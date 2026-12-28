@@ -21,6 +21,7 @@
         ./_config/fugitive.nix
         ./_config/gitsigns.nix
         ./_config/neogit.nix
+        #(import ./_config/jiejie.nix inputs)
 
         ./_config/debugprint.nix
         ./_config/oil.nix

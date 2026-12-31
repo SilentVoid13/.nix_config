@@ -6,6 +6,7 @@
       services = {
         # VPN
         mullvad-vpn.enable = true;
+        tailscale.enable = true;
         # Flatpak
         flatpak.enable = true;
         # Kanata keyboard remapping
